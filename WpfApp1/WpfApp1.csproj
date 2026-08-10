@@ -1,0 +1,80 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="alarm\Alarm sound effect.wav" />
+    <None Remove="img\bcurl.jpg" />
+    <None Remove="img\biceps.png" />
+    <None Remove="img\BoxJump.jpg" />
+    <None Remove="img\Burpee.jpg" />
+    <None Remove="img\ChestPress.jpg" />
+    <None Remove="img\cow.jpg" />
+    <None Remove="img\Deadlift.jpg" />
+    <None Remove="img\empty.png" />
+    <None Remove="img\HipThrust.jpg" />
+    <None Remove="img\JJack.jpg" />
+    <None Remove="img\JumpRope.jpg" />
+    <None Remove="img\KettlebellSwing.jpg" />
+    <None Remove="img\lebron.jpg" />
+    <None Remove="img\LegRaise.jpg" />
+    <None Remove="img\Lunge.jpg" />
+    <None Remove="img\Mclimber.jpg" />
+    <None Remove="img\penguin.jpg" />
+    <None Remove="img\Plank.jpg" />
+    <None Remove="img\popeye.jpg" />
+    <None Remove="img\PullUp.jpg" />
+    <None Remove="img\pup.jpg" />
+    <None Remove="img\RP.jpg" />
+    <None Remove="img\RussianTwist.jpg" />
+    <None Remove="img\ShoulderPress.jpg" />
+    <None Remove="img\Situp.jpg" />
+    <None Remove="img\Squat.jpg" />
+    <None Remove="img\TDips.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="alarm\Alarm sound effect.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="img\bcurl.jpg" />
+    <Resource Include="img\biceps.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="img\BoxJump.jpg" />
+    <Resource Include="img\Burpee.jpg" />
+    <Resource Include="img\ChestPress.jpg" />
+    <Resource Include="img\cow.jpg" />
+    <Resource Include="img\Deadlift.jpg" />
+    <Resource Include="img\empty.png" />
+    <Resource Include="img\HipThrust.jpg" />
+    <Resource Include="img\JJack.jpg" />
+    <Resource Include="img\JumpRope.jpg" />
+    <Resource Include="img\KettlebellSwing.jpg" />
+    <Resource Include="img\lebron.jpg" />
+    <Resource Include="img\LegRaise.jpg" />
+    <Resource Include="img\Lunge.jpg" />
+    <Resource Include="img\Mclimber.jpg" />
+    <Resource Include="img\penguin.jpg" />
+    <Resource Include="img\Plank.jpg" />
+    <Resource Include="img\popeye.jpg" />
+    <Resource Include="img\PullUp.jpg" />
+    <Resource Include="img\pup.jpg" />
+    <Resource Include="img\RP.jpg" />
+    <Resource Include="img\RussianTwist.jpg" />
+    <Resource Include="img\ShoulderPress.jpg" />
+    <Resource Include="img\Situp.jpg" />
+    <Resource Include="img\Squat.jpg" />
+    <Resource Include="img\TDips.jpg" />
+  </ItemGroup>
+
+</Project>

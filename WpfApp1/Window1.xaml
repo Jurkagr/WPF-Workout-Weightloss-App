@@ -1,0 +1,633 @@
+﻿<Window x:Class="WpfApp1.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Name="window1"
+        WindowStyle="SingleBorderWindow"
+        AllowsTransparency="False"
+        WindowState="Maximized"
+        Title="Window1" MinHeight="900" MinWidth="1200">
+    
+    
+    
+<!--Main grid-->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.03*"/>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="*"/>
+        
+        </Grid.RowDefinitions>
+
+        
+        
+        <Menu Grid.Row="0">
+
+            <MenuItem Header="Project Author" Click="MenuItem_Click"/>
+            <MenuItem Name="dateTimeMenuItem" Header="Date and Time: " />
+        </Menu>
+        
+        <!--BUTTON GRID-->
+        <Border Grid.Row="1" Name="btnBorder">
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0"  Name="btn1" Content="Workouts" Margin="5" Click="btn1_Click"/>
+                <Button Grid.Column="1"  Name="btn2" Content="Exercises" Margin="5" Click="btn2_Click"/>
+                <Button Grid.Column="2"  Name="btn3" Content="Weight Loss" Margin="5" Click="btn3_Click"/>
+                <Button Grid.Column="3"  Name="btn4" Content="Profile" Margin="5" Click="btn4_Click"/>
+                <Button Grid.Column="4"  Name="btn5" Content="Info and Timer" Margin="5" Click="btn5_Click"/>
+            </Grid>
+        </Border>
+        
+        
+        
+        
+                                                                                                                        <!--1st button ui-->
+
+
+
+
+
+
+        <Grid Grid.Row="2" Visibility="Hidden" Name="gExerciseSelectionBorder">
+            
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+                <!-- Exercise Selection Border -->
+            <Border Grid.Row="0" HorizontalAlignment="Center" Background="WhiteSmoke" BorderBrush="SlateGray" BorderThickness="2" CornerRadius="8" Margin="10">
+                
+                <StackPanel Margin="10">
+                    <TextBlock Text="Select 3 Exercises to Create a Workout" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" Foreground="DarkSlateGray" />
+
+                    <ListBox Name="ExerciseListBox" ItemsSource="{Binding Exercises}" SelectionMode="Multiple" Height="400" Background="AliceBlue" BorderBrush="SlateGray" BorderThickness="1" >
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="5">
+                                    <TextBlock Text="{Binding Name}" FontSize="16" Margin="5" />
+                                    <TextBlock Text="(" FontSize="16" />
+                                    <TextBlock Text="{Binding Difficulty}" FontSize="16" Foreground="SlateGray" />
+                                    <TextBlock Text=")" FontSize="16" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Button Name="CombineWorkoutButton" Content="Create Workout" Click="CombineWorkoutButton_Click" HorizontalAlignment="Center" Margin="10" Padding="10,5" Background="MediumSeaGreen" Foreground="White" FontSize="16" FontWeight="Bold" BorderBrush="DarkSlateGray" BorderThickness="1"  />
+                </StackPanel>
+               
+            </Border>
+
+            <!-- Workout Details Border -->
+            <Border Grid.Row="0" Grid.Column="1" Name="gWorkoutBorder" Visibility="Hidden" HorizontalAlignment="Center"   BorderThickness="2" CornerRadius="8" Margin="20">
+                <StackPanel Margin="10">
+                    <TextBlock x:Name="WorkoutNameTextBlock" FontSize="22" FontWeight="Bold" Margin="0,0,0,10" Foreground="DarkSlateGray" />
+
+                    <ItemsControl x:Name="WorkoutExercisesList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="5">
+                                    <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" Margin="5" Foreground="DarkSlateGray" />
+                                    <TextBlock Text="-" FontSize="16" Margin="5" />
+                                    <TextBlock Text="{Binding Calories, StringFormat='Calories: {0} kcal'}" FontSize="16" Foreground="MediumSeaGreen" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock x:Name="TotalCaloriesTextBlock" FontSize="18" FontWeight="Bold" Foreground="Green" Margin="10,10,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                     <!--2nd button ui-->
+
+        
+        
+        
+        
+        
+        
+        
+        <Border Grid.Row="2" Name="gExerciseBorder" Visibility="Hidden" HorizontalAlignment="Center">
+            
+            
+            <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                
+                <ItemsControl Name="ExerciseCardList" ItemsSource="{Binding Exercises}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel ItemWidth="450" ItemHeight="Auto" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Name="CardBorder" Margin="15" BorderThickness="2" BorderBrush="Gray" CornerRadius="15" Padding="15" Background="White" VerticalAlignment="Top" HorizontalAlignment="Center" Height="300">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*" />
+                                        <ColumnDefinition Width="1*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Name="ExerciseNameTextBlock" Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="22" FontWeight="Bold" Foreground="DarkSlateBlue" Margin="0,0,10,0" VerticalAlignment="Center" />
+
+                                    <TextBlock Name="DifficultyTextBlock" Grid.Row="0" Grid.Column="1" Text="{Binding Difficulty}" FontSize="16" Foreground="SlateGray" HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                                    <TextBlock Name="CaloriesTextBlock" Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Calories}" FontSize="16" Foreground="MediumSeaGreen" Margin="0,10,0,0" VerticalAlignment="Center" HorizontalAlignment="Center" />
+
+
+                                    <TextBlock Name="MuscleGroupsTitle" Grid.Row="2" Grid.ColumnSpan="2" Text="Muscle Groups:" FontSize="18" FontWeight="Bold" Margin="0,10,0,0" VerticalAlignment="Center" HorizontalAlignment="Center" />
+
+                                    <TextBlock Name="MuscleGroupsTextBlock" Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding MuscleGroups}" FontSize="14" Foreground="DimGray" HorizontalAlignment="Center" VerticalAlignment="Top" />
+
+                                    <ContentPresenter Grid.Row="4" Grid.ColumnSpan="2" Content="{Binding ExerciseImage}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+        </Border>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                    <!--3RD BUTTON UI-->
+
+
+       
+        
+        
+        
+        <Border Grid.Row="2" 
+        Name="gWeightlossBorder" 
+        BorderBrush="Orange" 
+        BorderThickness="5" 
+        CornerRadius="10"
+        Margin="20"
+        Visibility="Hidden" 
+        HorizontalAlignment="Center">
+            <Grid Name="gWeightloss">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Name="weightDisplayText" Text="Your Current Weight:" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Name="weightDisplay" HorizontalAlignment="Left"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Name="currentBMIText" Text="Your Current BMI:" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Name="currentBMI" HorizontalAlignment="Left"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Name="currentBMRText" Text="Your Current BMR (Calories Burned at Rest):" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Name="currentBMR" HorizontalAlignment="Left"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Name="desiredWeightText" Text="Your Desired Weight:" HorizontalAlignment="Right"/>
+                <TextBox Grid.Row="3" Grid.Column="1" Name="desiredWeightTB" Width="50" TextChanged="desiredWeight_TextChanged"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Name="desiredBMIText" Text="Your BMI After the Weightloss:" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" Name="desiredBMI" HorizontalAlignment="Left"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Name="desiredDaysText" Text="In How Many Days Would You Like To Lose The Weight:" HorizontalAlignment="Right"/>
+                <TextBox Grid.Row="5" Grid.Column="1" Name="desiredDaysTB" HorizontalAlignment="Left" TextChanged="desiredDays_TextChanged"/>
+
+
+                <TextBlock Grid.Row="7" Grid.Column="0" Name="dailyDeficitText" Text="Daily Calorie Deficit Neeeded:" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Row="7" Grid.Column="1" Name="dailyDeficitTB" HorizontalAlignment="Left"/>
+
+
+            </Grid>
+        </Border>
+
+
+
+
+
+
+
+
+
+
+                                                                                                                             <!--4 BUTTON UI-->
+       
+        
+        
+        
+        
+        
+        
+        <Border Grid.Row="2" 
+        Name="spProfileBorder" 
+        BorderBrush="Orange" 
+        BorderThickness="5" 
+        CornerRadius="10"
+        Margin="20"
+        Visibility="Hidden" 
+        HorizontalAlignment="Center">
+            <StackPanel Name="spProfile">
+
+                <Image Name="spImg" />
+                <TextBlock x:Name="tbPicture"></TextBlock>
+
+                <ComboBox Name="spComboBox" SelectionChanged="spComboBox_SelectionChanged" Margin="10">
+                    <ComboBoxItem Name="spComboBoxItem1" Content="Popeye" Tag="1"/>
+                    <ComboBoxItem Name="spComboBoxItem2" Content="Penguin" Tag="2"/>
+                    <ComboBoxItem Name="spComboBoxItem3" Content="Lebron" Tag="3"/>
+                    <ComboBoxItem Name="spComboBoxItem4" Content="Cow" Tag="4"/>
+                    <ComboBoxItem Name="spComboBoxItem5" Content="RaimondsPauls" Tag="5"/>
+                </ComboBox>
+
+                <TextBlock HorizontalAlignment="Center" Margin="10" Name="tbGender">Gender</TextBlock>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                    <RadioButton Name="rbMale" Content="Male" GroupName="Gender" Margin="5" Checked="rbMale_Checked"/>
+                    <RadioButton Name="rbFemale" Content="Female" GroupName="Gender" Margin="5" Checked="rbFemale_Checked"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                    <TextBlock Name="tbWeight" />
+                    <TextBox Name="weightTB" Width="50" TextChanged="weightTB_TextChanged"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                    <TextBlock Name="tbHeight"  />
+                    <TextBox Name="heightTB" Width="50" TextChanged="heightTB_TextChanged" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                    <TextBlock Name="tbAge"  />
+                    <TextBox Name="ageTB" Width="50" TextChanged="ageTB_TextChanged" />
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+        
+        
+        
+
+
+        
+        
+        
+                      
+        
+        
+        
+                                                                                                             <!--5 BUTTON-->
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <!--main ui-->
+        <Border Grid.Row="2" 
+        Name="infoBorder" 
+        BorderBrush="Transparent" 
+        BorderThickness="5" 
+        CornerRadius="10"
+        Margin="20"
+        Visibility="Hidden" 
+        HorizontalAlignment="Center">
+
+
+            <Grid>
+                <Grid.RowDefinitions>
+
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" ></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+
+
+                <Button Grid.Column="0" Name="infoBT1" Click="infoBT1_Click"></Button>
+                <Button Grid.Column="1" Name="infoBT2" Click="infoBT2_Click"></Button>
+                <Button Grid.Column="2" Name="infoBT3" Click="infoBT3_Click"></Button>
+                <Button Grid.Column="3" Name="infoBT4" Click="infoBT4_Click"></Button>
+                
+            </Grid>
+        
+        
+        
+        </Border>
+        
+        
+        
+        
+        <!--infoEX-->
+        <Border Grid.Row="2" 
+        Name="infoBorderEX" 
+        BorderBrush="Transparent" 
+        BorderThickness="5" 
+        CornerRadius="10"
+        Margin="20"
+        Visibility="Hidden" 
+        HorizontalAlignment="Center">
+
+
+            <Grid>
+                <Grid.RowDefinitions>
+
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" ></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+
+
+
+                <Border Grid.Row="0" Grid.Column="0" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoEXTB1" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+            Each exercise is divided into 3 categories of difficulty to complete: Easy, Medium, and Hard.
+                    </TextBlock>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoEXTB2" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+            The Green number indicates the amount of calories burned per minute of exercise.
+                    </TextBlock>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="2" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoEXTB3" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+            Every workout you create shows the total calories burned per minute of total exercise time.
+                    </TextBlock>
+                </Border>
+
+
+            </Grid>
+
+
+
+        </Border>
+        
+        
+        
+        <!--infoWL-->
+        <Border Grid.Row="2" 
+        Name="infoBorderWL" 
+        BorderBrush="Transparent" 
+        BorderThickness="5" 
+        CornerRadius="10"
+        Margin="20"
+        Visibility="Hidden" 
+        HorizontalAlignment="Center">
+
+
+            <Grid>
+                <Grid.RowDefinitions>
+
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" ></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+
+
+
+                <Border Grid.Row="0" Grid.Column="0" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoWLTB1" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+                    Body Mass Index (BMI) is a numerical value derived from a person's weight and height. It is used as a simple screening tool to categorize individuals based on their body fat levels and assess potential health risks.
+                    BMI Ranges:
+                    Underweight: Less than 18.5,
+                    Normal weight: 18.5 – 24.9,
+                    Overweight: 25.0 – 29.9,
+                    Obesity: 30.0 and above,
+                    Note:
+                    While BMI is widely used, it does not account for differences in muscle mass, bone density, or fat distribution, and should be interpreted alongside other health indicators.
+                    </TextBlock>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoWLTB2" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+                    To lose 1 kilogram (kg) of body weight, you need to create a calorie deficit of approximately 7700 calories.
+
+                    This can be achieved through a combination of:
+
+                    Diet: Reducing daily calorie intake.
+                    Exercise: Burning additional calories through physical activity.
+                    Example:
+                    A daily deficit of 500 calories could result in losing 1 kg in about 2 weeks.
+                    Adjust your approach based on your personal goals and activity level.
+                    Note: Individual factors, like metabolism and body composition, can influence weight loss rates.
+                    </TextBlock>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="2" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoWLTB3" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+                        Basal Metabolic Rate (BMR) is the number of calories your body needs to perform basic life functions while at rest. These functions include:
+                        Breathing,
+                        Circulating blood,
+                        Maintaining body temperature,
+                        Why is BMR Important?
+                        BMR accounts for 60-75% of your daily calorie needs. Knowing your BMR helps you estimate how many calories to consume or burn to meet your weight goals.
+
+                        Key Factors Affecting BMR:
+                        Age,
+                        Gender,
+                        Weight and height,
+                        Muscle mass.
+                        Tip: Use my BMR calculator for personalized insights!                        
+                    </TextBlock>
+                </Border>
+
+
+            </Grid>
+
+
+
+        </Border>
+        
+        
+        
+        
+        
+        
+        <!--infoGeneral-->
+
+        <Border Grid.Row="2" 
+        Name="infoBorderGeneral" 
+        BorderBrush="Transparent" 
+        BorderThickness="5" 
+        CornerRadius="10"
+        Margin="20"
+        Visibility="Hidden" 
+        HorizontalAlignment="Center">
+
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" ></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+
+
+
+                <Border Grid.Row="0" Grid.Column="0" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoGeneralTB1" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+                        All information for this project was gatherd through online threads and youtube videos. If you wish for the most optimal results seek proffesional help from diatricans and fittness experts.
+                    </TextBlock>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoGeneralTB2" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+                        
+                        Youtube channels used for information : Greg Doucett , Jeff Nippard , Mike Isertale and Chris Bumstead.
+                    </TextBlock>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="2" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoGeneralTB3" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+                        
+                        This app is desgin to help people with weightloss , giving tools souch as excersise lists and their caloric values,timers as well as allowing the user to track their own BMI, BMR and weight to see their current and expected results.
+                    </TextBlock>
+                    
+                    
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoGeneralTB4" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+                        
+                        Weight loss is a marathon not a sprint , it takes time to succeed.
+                    </TextBlock>
+
+
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoGeneralTB5" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+                        Diet is 50% of the work for weight loss, don't discredit it.
+                    </TextBlock>
+
+
+                </Border>
+                <Border Grid.Row="1" Grid.Column="2" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" CornerRadius="10" Padding="10" Margin="10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Name="infoGeneralTB6" TextWrapping="Wrap" TextAlignment="Center" FontSize="20" Foreground="DarkSlateGray">
+                        
+                        Hard work beats genetics, when genetics don't work hard
+                    </TextBlock>
+
+
+                </Border>
+
+
+            </Grid>
+
+
+
+        </Border>
+
+
+
+
+
+
+
+        <!--Timer ui-->
+
+        <Border Grid.Row="2" 
+        Name="infoBorderTimer" 
+        BorderBrush="Transparent" 
+        BorderThickness="5" 
+        CornerRadius="10"
+        Margin="20"
+        Visibility="Hidden" 
+        HorizontalAlignment="Center">
+
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Timer 30 Seconds -->
+                <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Name="Timer30Text" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center">30</TextBlock>
+                    <Button Name="Start30Button" Content="Start 30s" FontSize="16" Width="120" Margin="5" Click="Start30Button_Click"/>
+                </StackPanel>
+
+                <!-- Timer 60 Seconds -->
+                <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Name="Timer60Text" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center">60</TextBlock>
+                    <Button Name="Start60Button" Content="Start 60s" FontSize="16" Width="120" Margin="5" Click="Start60Button_Click"/>
+                </StackPanel>
+
+                <!-- Timer 120 Seconds -->
+                <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Name="Timer120Text" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center">120</TextBlock>
+                    <Button Name="Start120Button" Content="Start 120s" FontSize="16" Width="120" Margin="5" Click="Start120Button_Click"/>
+                </StackPanel>
+            </Grid>
+
+
+
+        </Border>
+
+
+
+    </Grid>
+</Window>
